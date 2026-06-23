@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Powerful Multi-Tool App</title>
+    <style>
+        /* Basic App Styling */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            padding-top: 60px; /* Space for fixed header */
+        }
+
+        /* Header Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #2c3e50;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+
+        .hamburger {
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+            padding: 5px 15px;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            margin-left: 10px;
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        /* Sidebar Menu */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            left: 0;
+            background-color: #1a252f;
+            overflow-x: hidden;
+            transition: 0.3s;
+            padding-top: 60px;
+        }
+
+        .sidebar a {
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 18px;
+            color: #ecf0f1;
+            display: block;
+            transition: 0.2s;
+            border-bottom: 1px solid #2c3e50;
+        }
+
+        .sidebar a:hover {
+            background-color: #34495e;
+            color: white;
+        }
+
+        .sidebar .closebtn {
+            position: absolute;
+            top: 0;
+            right: 15px;
+            font-size: 36px;
+            border-bottom: none;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tool-btn {
+            background-color: #ffffff;
+            border: 2px solid #3498db;
+            color: #2c3e50;
+            padding: 20px 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+
+        .tool-btn:hover {
+            background-color: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <button class="hamburger" onclick="toggleNav()">&#9776;</button>
+        <input type="text" class="search-bar" placeholder="Search tools...">
+    </div>
+
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleNav()">&times;</a>
+        <a href="https://alternativeto.net/" target="_blank">Alternative to net</a>
+        <a href="https://www.csc.gov.in/" target="_blank">Sarkari CSC</a>
+        <a href="https://www.producthunt.com/" target="_blank">ProductHunt</a>
+        <a href="https://betalist.com/" target="_blank">Beta list</a>
+    </div>
+
+    <div class="tools-grid">
+        <button class="tool-btn" onclick="calcMath()">1. Smart Calculator</button>
+        <button class="tool-btn" onclick="countWords()">2. Word Counter</button>
+        <button class="tool-btn" onclick="rollDice()">3. Dice Roller</button>
+        <button class="tool-btn" onclick="flipCoin()">4. Coin Flipper</button>
+        <button class="tool-btn" onclick="randNum()">5. Random Number</button>
+        <button class="tool-btn" onclick="showTime()">6. Live Time</button>
+        <button class="tool-btn" onclick="textUpper()">7. Text to UpperCase</button>
+        <button class="tool-btn" onclick="textLower()">8. Text to LowerCase</button>
+        <button class="tool-btn" onclick="reverseStr()">9. Reverse Text</button>
+        <button class="tool-btn" onclick="genPassword()">10. Password Gen</button>
+        <button class="tool-btn" onclick="calcBMI()">11. BMI Calculator</button>
+        <button class="tool-btn" onclick="calcAge()">12. Age Calculator</button>
+        <button class="tool-btn" onclick="convTemp()">13. C to F Converter</button>
+        <button class="tool-btn" onclick="convLength()">14. Meter to CM</button>
+        <button class="tool-btn" onclick="calcTip()">15. Tip Calculator</button>
+        <button class="tool-btn" onclick="findSqrt()">16. Square Root</button>
+        <button class="tool-btn" onclick="countVowels()">17. Vowel Counter</button>
+        <button class="tool-btn" onclick="encodeB64()">18. Base64 Encode</button>
+        <button class="tool-btn" onclick="decodeB64()">19. Base64 Decode</button>
+        <button class="tool-btn" onclick="genColor()">20. Random Color HEX</button>
+    </div>
+
+    <script>
+        // Sidebar Toggle Logic
+        let navOpen = false;
+        function toggleNav() {
+            if (navOpen) {
+                document.getElementById("mySidebar").style.width = "0";
+                navOpen = false;
+            } else {
+                document.getElementById("mySidebar").style.width = "250px";
+                navOpen = true;
+            }
+        }
+
+        // --- 20 Working Features Logic ---
+        
+        function calcMath() {
+            let eq = prompt("Enter equation (e.g., 50 + 20 * 2):");
+            if(eq) { try { alert("Result: " + eval(eq)); } catch(e) { alert("Invalid Math!"); } }
+        }
+
+        function countWords() {
+            let txt = prompt("Type a sentence:");
+            if(txt) alert("Word Count: " + txt.trim().split(/\s+/).length);
+        }
+
+        function rollDice() {
+            let roll = Math.floor(Math.random() * 6) + 1;
+            alert("You rolled a: " + roll);
+        }
+
+        function flipCoin() {
+            let result = Math.random() < 0.5 ? "Heads" : "Tails";
+            alert("Coin landed on: " + result);
+        }
+
+        function randNum() {
+            let max = prompt("Enter max number:");
+            if(max && !isNaN(max)) alert("Random Number: " + Math.floor(Math.random() * max));
+        }
+
+        function showTime() {
+            alert("Current Time: " + new Date().toLocaleTimeString());
+        }
+
+        function textUpper() {
+            let txt = prompt("Enter text to capitalize:");
+            if(txt) alert("Result: " + txt.toUpperCase());
+        }
+
+        function textLower() {
+            let txt = prompt("Enter text to make small letters:");
+            if(txt) alert("Result: " + txt.toLowerCase());
+        }
+
+        function reverseStr() {
+            let txt = prompt("Enter text to reverse:");
+            if(txt) alert("Result: " + txt.split('').reverse().join(''));
+        }
+
+        function genPassword() {
+            let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+            let pass = "";
+            for(let i=0; i<10; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            alert("Generated Password (10 chars): " + pass);
+        }
+
+        function calcBMI() {
+            let weight = prompt("Enter weight in KG:");
+            let height = prompt("Enter height in Meters (e.g. 1.75):");
+            if(weight && height) {
+                let bmi = (weight / (height * height)).toFixed(2);
+                alert("Your BMI is: " + bmi);
+            }
+        }
+
+        function calcAge() {
+            let year = prompt("Enter birth year (e.g. 2000):");
+            if(year) {
+                let current = new Date().getFullYear();
+                alert("You are approximately " + (current - year) + " years old.");
+            }
+        }
+
+        function convTemp() {
+            let c = prompt("Enter temperature in Celsius:");
+            if(c) alert("Fahrenheit: " + ((c * 9/5) + 32).toFixed(2) + " °F");
+        }
+
+        function convLength() {
+            let m = prompt("Enter length in Meters:");
+            if(m) alert("Centimeters: " + (m * 100) + " cm");
+        }
+
+        function calcTip() {
+            let bill = prompt("Enter total bill amount:");
+            let tip = prompt("Enter tip percentage (e.g. 10):");
+            if(bill && tip) {
+                let total = parseFloat(bill) + (parseFloat(bill) * (parseFloat(tip)/100));
+                alert("Total to pay with tip: " + total.toFixed(2));
+            }
+        }
+
+        function findSqrt() {
+            let num = prompt("Enter number:");
+            if(num) alert("Square Root: " + Math.sqrt(num).toFixed(4));
+        }
+
+        function countVowels() {
+            let txt = prompt("Enter a word or sentence:");
+            if(txt) {
+                let count = (txt.match(/[aeiou]/gi) || []).length;
+                alert("Number of vowels: " + count);
+            }
+        }
+
+        function encodeB64() {
+            let txt = prompt("Enter text to secure (Base64 Encode):");
+            if(txt) alert("Encoded: " + btoa(txt));
+        }
+
+        function decodeB64() {
+            let txt = prompt("Enter encoded text to read (Base64 Decode):");
+            if(txt) { try { alert("Decoded: " + atob(txt)); } catch(e) { alert("Invalid format!"); } }
+        }
+
+        function genColor() {
+            let color = '#' + Math.floor(Math.random()*16777215).toString(16);
+            alert("Your random Hex Color Code is: " + color);
+        }
+    </script>
+</body>
+</html>
